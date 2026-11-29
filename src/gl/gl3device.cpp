@@ -1848,6 +1848,10 @@ openGLFW(EngineOpenParams *openparams)
 
 	memset(&gl3Caps, 0, sizeof(gl3Caps));
 
+	if (glfwPlatformSupported(GLFW_PLATFORM_WAYLAND)) {
+    		glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+	}
+
 	/* Init GLFW */
 	if(!glfwInit()){
 		RWERROR((ERR_GENERAL, "glfwInit() failed"));

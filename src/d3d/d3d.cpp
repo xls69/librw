@@ -902,11 +902,20 @@ rasterToImage(Raster *raster)
 		depth = 16;
 		conv = conv_ARGB1555_from_RGB555;
 		break;
+	case Raster::C565:
+		depth = 24;
+		conv = conv_RGB888_from_RGB565;
+		break;
+	case Raster::C4444:
+		depth = 32;
+		conv = conv_RGBA8888_from_ARGB4444;
+		break;
+	case Raster::LUM8:
+		depth = 24;
+		conv = conv_RGB888_from_LUM8;
+		break;
 
 	default:
-	case Raster::C565:
-	case Raster::C4444:
-	case Raster::LUM8:
 		RWERROR((ERR_INVRASTER));
 		return nil;
 	}

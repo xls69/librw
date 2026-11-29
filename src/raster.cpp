@@ -338,6 +338,40 @@ conv_ABGR1555_from_ARGB1555(uint8 *out, uint8 *in)
 }
 
 void
+conv_RGB888_from_RGB565(uint8 *out, uint8 *in)
+{
+	uint32 pixel = in[0] | (in[1] << 8);
+	uint32 r = (pixel >> 11) & 0x1F;
+	uint32 g = (pixel >> 5) & 0x3F;
+	uint32 b = pixel & 0x1F;
+	out[0] = (r << 3) | (r >> 2);
+	out[1] = (g << 2) | (g >> 4);
+	out[2] = (b << 3) | (b >> 2);
+}
+
+void
+conv_RGBA8888_from_ARGB4444(uint8 *out, uint8 *in)
+{
+	uint32 pixel = in[0] | (in[1] << 8);
+	uint32 a = (pixel >> 12) & 0xF;
+	uint32 r = (pixel >> 8) & 0xF;
+	uint32 g = (pixel >> 4) & 0xF;
+	uint32 b = pixel & 0xF;
+	out[0] = (r << 4) | r;
+	out[1] = (g << 4) | g;
+	out[2] = (b << 4) | b;
+	out[3] = (a << 4) | a;
+}
+
+void
+conv_RGB888_from_LUM8(uint8 *out, uint8 *in)
+{
+	out[0] = in[0];
+	out[1] = in[0];
+	out[2] = in[0];
+}
+
+void
 expandPal4(uint8 *dst, uint32 dststride, uint8 *src, uint32 srcstride, int32 w, int32 h)
 {
 	int32 x, y;
